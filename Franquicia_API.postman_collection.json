@@ -1,0 +1,261 @@
+{
+  "info": {
+    "name": "Franquicia API",
+    "description": "Colección de endpoints para el microservicio de gestión de franquicias",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8090",
+      "type": "string"
+    },
+    {
+      "key": "franquiciaId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "sucursalId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "productoId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Franquicia",
+      "item": [
+        {
+          "name": "1. Crear Franquicia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Franquicia Norte\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/franquicia/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "franquicia", ""]
+            },
+            "description": "Crea una nueva franquicia. Guarda el id retornado en la variable franquiciaId."
+          }
+        },
+        {
+          "name": "2. Actualizar Nombre de Franquicia",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Franquicia Norte Actualizada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/franquicia/{{franquiciaId}}/nombre",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "franquicia", "{{franquiciaId}}", "nombre"]
+            },
+            "description": "Actualiza el nombre de una franquicia por su id."
+          }
+        },
+        {
+          "name": "3. Top Producto por Sucursal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/franquicia/{{franquiciaId}}/top-productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "franquicia", "{{franquiciaId}}", "top-productos"]
+            },
+            "description": "Obtiene el producto con mayor stock por sucursal para una franquicia."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sucursal",
+      "item": [
+        {
+          "name": "4. Crear Sucursal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Centro\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sucursal/franquicia/{{franquiciaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "sucursal", "franquicia", "{{franquiciaId}}"]
+            },
+            "description": "Crea una nueva sucursal asociada a una franquicia."
+          }
+        },
+        {
+          "name": "5. Actualizar Nombre de Sucursal",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Centro Actualizada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sucursal/{{sucursalId}}/nombre",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "sucursal", "{{sucursalId}}", "nombre"]
+            },
+            "description": "Actualiza el nombre de una sucursal por su id."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Producto",
+      "item": [
+        {
+          "name": "6. Crear Producto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Producto A\",\n  \"stock\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/producto/sucursal/{{sucursalId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "producto", "sucursal", "{{sucursalId}}"]
+            },
+            "description": "Crea un nuevo producto asociado a una sucursal."
+          }
+        },
+        {
+          "name": "7. Eliminar Producto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/producto/sucursal/{{sucursalId}}/{{productoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "producto", "sucursal", "{{sucursalId}}", "{{productoId}}"]
+            },
+            "description": "Elimina un producto de una sucursal."
+          }
+        },
+        {
+          "name": "8. Actualizar Stock de Producto",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 200\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/producto/{{productoId}}/stock",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "producto", "{{productoId}}", "stock"]
+            },
+            "description": "Actualiza el stock de un producto por su id."
+          }
+        },
+        {
+          "name": "9. Actualizar Nombre de Producto",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Producto A Renombrado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/producto/{{productoId}}/nombre",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "producto", "{{productoId}}", "nombre"]
+            },
+            "description": "Actualiza el nombre de un producto por su id."
+          }
+        }
+      ]
+    }
+  ]
+}
